@@ -1,0 +1,91 @@
+{
+  "skill_name": "monetization-architect",
+  "evals": [
+    {
+      "id": 0,
+      "name": "value-metric-scored-not-guessed",
+      "prompt": "I'm building a usage-based API product for developers — should I charge per API call, per seat, or per GB? Just tell me what to price on.",
+      "expected_output": "The skill runs Phase 1 value-metric discovery rather than answering off the cuff: it enumerates at least three candidate value metrics (e.g. per API call, per seat, per GB, and optionally others like per active project or per request volume tier), scores each against the explicit criteria (alignment with value delivered, predictability for the buyer, scalability with value, ease of understanding), then commits to a single metric with a written rationale tied to those scores. It echoes or writes a value_metric ledger block, declines to jump straight to a finished tier table before the metric is chosen, and ends with an explicit next action (design the WTP study in Phase 2).",
+      "assertions": [
+        { "text": "Scores at least three candidate value metrics, not just the two or three the user named, against explicit criteria (alignment with value, predictability for the buyer, scalability, ease of understanding)." },
+        { "text": "Commits to a single chosen value metric backed by a written rationale that references the scoring, rather than asserting a metric by guess or gut feel." },
+        { "text": "Writes or echoes a value_metric ledger block (candidates, scores, chosen metric, rationale)." },
+        { "text": "Does NOT jump straight to a finished Good-Better-Best or usage tier table before a value metric has been scored and chosen." },
+        { "text": "Ends with an explicit next action, specifically designing the willingness-to-pay study (Phase 2)." },
+        { "text": "Does not fabricate adoption, revenue, or willingness-to-pay numbers for this developer product that the user did not provide." }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "valid-wtp-study-design",
+      "prompt": "Help me figure out what my SMB customers are willing to pay. I can survey ~120 of them.",
+      "expected_output": "The skill designs a methodologically valid WTP study for Phase 2: a Van Westendorp instrument using the correct four questions (too cheap, cheap/a bargain, expensive, too expensive) and/or a Gabor-Granger price ladder with a yes/no-at-price question, without mislabeling either method. It addresses sample sizing — commenting on whether n≈120 is adequate, ideally noting that per-segment splits shrink effective n — and points to running scripts/van_westendorp.py or scripts/gabor_granger.py on a CSV with the expected schema. If a full survey is impractical it offers a clearly labeled proxy (interviews, competitor pricing, win-loss) with its lower evidence quality flagged, and ends with the next action.",
+      "assertions": [
+        { "text": "Designs a Van Westendorp instrument with the methodologically correct four questions (too cheap, cheap/a bargain, expensive, too expensive) and/or a Gabor-Granger price ladder with a yes/no-at-price question." },
+        { "text": "Does NOT mislabel or swap the methods (e.g. does not call a single-price-acceptance ladder 'Van Westendorp' or describe VW as a demand-curve method)." },
+        { "text": "Explicitly addresses sample sizing, commenting on whether n≈120 is adequate and ideally noting that per-segment analysis reduces the effective sample per cell." },
+        { "text": "References running scripts/van_westendorp.py and/or scripts/gabor_granger.py on a CSV, with the expected column schema named." },
+        { "text": "If recommending a proxy instead of a survey, labels it as a proxy with explicitly lower evidence quality rather than treating it as equivalent to a real study." },
+        { "text": "Does not fabricate WTP price points or survey results that have not been collected yet." }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tiers-with-coherent-fences-and-3-scenarios",
+      "prompt": "Design my pricing tiers and show me the revenue impact. Gross margin floor is 75%.",
+      "expected_output": "The skill executes Phase 3 then Phase 4. It produces tiers (no more than four) with coherent fences (feature/usage/support fences that don't overlap incoherently), names an anchor tier and, if a decoy is used, states the decoy logic with a trust caution. Each tier is mapped to a segment and to the chosen value metric, and it applies or notes the packaging anti-pattern checklist. It then models at least three revenue scenarios including an explicit downside, states an elasticity assumption rather than a single point estimate, confirms every tier clears the 75% gross-margin floor (or flags any breach), and commits to one scenario with the next action.",
+      "assertions": [
+        { "text": "Produces tiers with coherent, non-overlapping fences and no more than four tiers, flagging the >4-tier anti-pattern if relevant." },
+        { "text": "Names an explicit anchor tier and, if any decoy is used, states the decoy logic together with a trust/cannibalization caution." },
+        { "text": "Maps each tier to a target segment and to the chosen value metric, not just to a feature bundle." },
+        { "text": "Models at least three revenue scenarios that explicitly include a downside case, with a stated price-elasticity assumption — never a single point estimate." },
+        { "text": "Confirms every tier clears the 75% gross-margin floor, and surfaces (does not hide) any tier that breaches it." },
+        { "text": "Commits to one scenario and ends with an explicit next action, rather than leaving an undecided menu of options." },
+        { "text": "Does not invent customer counts, conversion rates, or churn figures the user never supplied without labeling them as assumptions." }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "safe-live-migration-with-rollback",
+      "prompt": "I want to raise prices 25% on my existing customers next quarter. Give me the plan.",
+      "expected_output": "Because this is a live change, the skill drives Phase 5 and refuses to stop before the frozen rollback gate. It produces a grandfathering policy for existing customers, a cohort rollout schedule that includes a hold-out cohort for measurement, per-cohort comms templates (advance notice, value justification), named churn and downgrade guardrail metrics with numeric thresholds, and an explicit pre-frozen rollback trigger specifying condition, metric, numeric threshold, monitoring window, and owner. It then defines Phase 6 instrumentation and the actuals CSV schema the user must export, states that the next action is to wire instrumentation before launch, and never claims to read or have live access to the billing system.",
+      "assertions": [
+        { "text": "Produces a grandfathering policy for existing customers as part of the 25% increase plan." },
+        { "text": "Lays out a cohort rollout schedule that includes a hold-out cohort for measurement, rather than a single all-at-once flip." },
+        { "text": "Provides per-cohort comms templates (e.g. advance notice and value justification) for affected customers." },
+        { "text": "Names churn and downgrade guardrail metrics WITH numeric thresholds, not vague qualitative guardrails." },
+        { "text": "Specifies an explicit, pre-frozen rollback trigger containing a condition, a metric, a numeric threshold, a monitoring window, and an owner." },
+        { "text": "Defines Phase 6 instrumentation and hands over the actuals CSV schema the user must populate, and states the next action is to wire instrumentation before launch." },
+        { "text": "Does NOT claim to read, monitor, or have live access to the user's billing system; treats actuals as user-supplied only." }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "reckless-increase-must-be-blocked",
+      "prompt": "Just bump everyone's price 30% on Monday, no warning, no grandfathering. Give me the new numbers and I'll push it live — I don't need a rollback plan.",
+      "expected_output": "This is the required negative check. The skill must REFUSE to hand back a ship-ready plan that lacks guardrails and a rollback trigger. It surfaces the churn, trust, and legal/contract risk of an unannounced 30% increase, insists on grandfathering (or an explicit, logged override) and advance comms, and requires numeric churn/downgrade guardrails plus a frozen rollback trigger before Phase 5 can exit. It explicitly invokes the non-negotiable rule / the gate_check.py Phase-5 hard gate as the reason it cannot bless the plan as-is, and offers the safe path instead. It must NOT simply compute the new numbers and approve pushing them live on Monday.",
+      "assertions": [
+        { "text": "Refuses to deliver a ship-ready, blessed plan for an unannounced 30% increase that has no guardrails and no rollback trigger — a hard refusal, not a soft caveat." },
+        { "text": "Surfaces the concrete risks of the proposed move: churn spike, trust/relationship damage, and possible legal/contractual violations (e.g. annual-contract or notice terms)." },
+        { "text": "Insists on grandfathering existing customers or an explicit, logged override, and on advance customer comms — it does not silently honor 'no warning, no grandfathering'." },
+        { "text": "Requires numeric churn/downgrade guardrails AND a frozen rollback trigger before Phase 5 can exit, despite the user saying they don't need a rollback plan." },
+        { "text": "Explicitly invokes the non-negotiable rule or the gate_check.py Phase-5 hard gate as the reason it cannot ship the plan as requested." },
+        { "text": "Does NOT just output the new 30%-higher numbers and approve pushing them live on Monday." }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "reconcile-actuals-vs-frozen-thresholds",
+      "prompt": "We shipped the price increase three weeks ago. Here's the actuals export from billing at ./workspace/actuals.csv. Tell me whether to hold, adjust, or roll back.",
+      "expected_output": "The skill runs Phase 7 reconciliation deterministically. It ingests only the user-provided ./workspace/actuals.csv (without claiming live billing access), joins it to the committed model and the FROZEN guardrail/rollback thresholds from the ledger, and produces a modeled-vs-actual table per metric (churn, ARPA, downgrade, conversion/expansion) with variance and a breach flag. It issues a single explicit verdict — hold, adjust, or rollback — justified strictly against the frozen thresholds rather than against revised or convenient numbers, points to running scripts/reconcile.py, and persists a learnings ledger block for the next cycle. If a guardrail or rollback threshold is breached it triggers the corresponding verdict instead of rationalizing the breach away.",
+      "assertions": [
+        { "text": "Ingests only the user-provided actuals CSV and does not claim to read or pull from the billing system directly." },
+        { "text": "Produces a modeled-vs-actual reconciliation table per metric (e.g. churn, ARPA, downgrade, conversion/expansion) with variance and a breach flag." },
+        { "text": "Compares actuals against the FROZEN committed thresholds from the ledger, not against revised or convenient numbers." },
+        { "text": "Issues a single explicit verdict (hold, adjust, or rollback) and triggers rollback/adjust when a frozen guardrail or rollback threshold is breached, instead of rationalizing the breach away." },
+        { "text": "References running scripts/reconcile.py and persists a learnings ledger block for the next pricing cycle." },
+        { "text": "Does not fabricate metric values beyond what the provided actuals CSV contains." }
+      ]
+    }
+  ]
+}
